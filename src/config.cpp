@@ -55,7 +55,8 @@ std::vector<Config> GetConfigs(const char* directory)
 	if (!DoesConform(configPath.str().c_str()))
 	    continue;
 
-	Config new_config(pdir->d_name, configPath.str().c_str());
+	std::string pathStr = configPath.str();
+	Config new_config(pdir->d_name, pathStr.c_str());
 	configs.push_back(new_config);
     }
 
